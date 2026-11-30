@@ -1,4 +1,18 @@
-# Licencias y créditos de los modelos de esta release
+# Licencias y créditos
+
+# Release `modelo-v5`: modelo de lenguaje de Owen
+
+## owen-1.7b-v5-Q4_K_M.gguf
+- Modelo derivado de **Qwen3-1.7B** (equipo Qwen, Alibaba Cloud — https://huggingface.co/Qwen/Qwen3-1.7B),
+  licencia **Apache-2.0**. Se publica con la misma licencia.
+- Ajuste fino (LoRA) hecho por **Jesús Mora** con Unsloth (https://github.com/unslothai/unsloth, Apache-2.0) en
+  Google Colab, con ejemplos sintéticos de uso de Owen en QGIS. Una parte de los ejemplos se tradujo al inglés,
+  portugués y francés con M2M100 1.2B (Meta AI, MIT).
+- Cuantizado a Q4_K_M con llama.cpp (ggml-org, MIT). SHA-256:
+  `d0d6ef8549badaf039f4fed88421a69b637bd90f2bd8b5604443a63fefdaa116`.
+- Cambios respecto al original: pesos ajustados para responder con el protocolo JSON de herramientas de Owen.
+
+# Release `modelos-ia`: modelos de IA geoespacial
 
 ## barcos.onnx — Ship Detection
 - Autor: Artur Woźniak — https://github.com/ArturWoz/ship-detection
