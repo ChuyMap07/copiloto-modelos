@@ -1,0 +1,10 @@
+# clave  enlace original (de aquí descarga el respaldo la acción «Publicar respaldos»)
+arboles https://chmura.put.poznan.pl/s/A9zdp4mKAATEAGu/download
+autos https://chmura.put.poznan.pl/s/vgOeUN4H4tGsrGm/download
+aviones https://chmura.put.poznan.pl/s/bBIJ5FDPgyQvJ49/download
+tanques https://chmura.put.poznan.pl/s/gMundpKsYUC7sNb/download
+barcos https://github.com/ArturWoz/ship-detection/releases/download/release/ship-detection-model.onnx
+edificios https://chmura.put.poznan.pl/s/MwhgQNhyQF3fuBs/download
+cobertura https://chmura.put.poznan.pl/s/PnAFJw27uneROkV/download
+cobertura_sentinel2 https://chmura.put.poznan.pl/s/UbljXBr1XSc9hCL/download
+caminos https://chmura.put.poznan.pl/s/y6S3CmodPy1fYYz/download

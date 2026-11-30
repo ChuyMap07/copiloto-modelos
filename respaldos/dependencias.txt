@@ -1,0 +1,16 @@
+# especificación  versiones de Python (vacío = cualquiera)  plataforma (vacío = cualquiera)
+colorama==0.4.6
+flatbuffers==25.12.19
+packaging==26.4
+six==1.17.0
+tqdm==4.70.1
+rapidocr_onnxruntime==1.2.3
+rapidocr_onnxruntime==1.4.4 312
+onnxruntime==1.32.0 312,313 win_amd64
+pillow==13.0.0 312,313 win_amd64
+pyclipper==1.4.0 312,313 win_amd64
+pyyaml==6.0.4 312,313 win_amd64
+shapely==2.2.0 312,313 win_amd64
+opencv_python==4.11.0.86 313 win_amd64
+pymupdf==1.26.7 313 win_amd64
+protobuf==7.36.2 313 win_amd64
