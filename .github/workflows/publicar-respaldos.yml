@@ -1,0 +1,72 @@
+# Publica (o vuelve a publicar) las releases «modelos-ia» y «dependencias» que usa Owen como respaldo.
+# Se ejecuta a mano: pestaña Actions → «Publicar respaldos» → Run workflow.
+# Descarga cada archivo de su origen (sitio de los autores o PyPI), comprueba que su SHA-256 coincide con el
+# de respaldos/*.sha256 y lo sube sin modificar.
+name: Publicar respaldos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar los modelos de IA de sus autores
+        run: |
+          mkdir -p salida/modelos-ia
+          grep -v '^#' respaldos/modelos-ia.txt | while read -r clave enlace; do
+            [ -z "$clave" ] && continue
+            echo "→ $clave"
+            curl -fsSL --retry 4 --retry-delay 5 -A "Mozilla/5.0 (Owen respaldo)" -o "tmp_$clave" "$enlace"
+            python3 - "$clave" <<'PY'
+          import sys, zipfile, shutil, os
+          clave = sys.argv[1]
+          src, dst = "tmp_" + clave, "salida/modelos-ia/%s.onnx" % clave
+          if zipfile.is_zipfile(src):
+              with zipfile.ZipFile(src) as z:
+                  inner = [n for n in z.namelist() if n.lower().endswith(".onnx")]
+                  with z.open(inner[0]) as a, open(dst, "wb") as b:
+                      shutil.copyfileobj(a, b)
+              os.remove(src)
+          else:
+              os.replace(src, dst)
+          PY
+          done
+          cp LICENCIAS.md AGPL-3.0.txt salida/modelos-ia/
+          cd salida/modelos-ia && sha256sum -c ../../respaldos/modelos-ia.sha256
+
+      - name: Descargar las bibliotecas de PyPI
+        run: |
+          mkdir -p salida/dependencias
+          grep -v '^#' respaldos/dependencias.txt | while read -r spec pys plat; do
+            [ -z "$spec" ] && continue
+            if [ -z "$pys" ]; then
+              pip download --no-deps --only-binary=:all: -q -d salida/dependencias "$spec"
+            else
+              for py in ${pys//,/ }; do
+                extra=""; [ -n "$plat" ] && extra="--platform $plat --implementation cp"
+                pip download --no-deps --only-binary=:all: --python-version "$py" $extra -q -d salida/dependencias "$spec"
+              done
+            fi
+          done
+          cp LICENCIAS.md AGPL-3.0.txt salida/dependencias/
+          cd salida/dependencias && sha256sum -c ../../respaldos/dependencias.sha256
+
+      - name: Publicar las releases
+        run: |
+          publicar () {
+            tag="$1"; titulo="$2"; notas="$3"
+            gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "$titulo" --notes "$notas"
+            gh release upload "$tag" salida/"$tag"/* --clobber
+          }
+          publicar modelos-ia "Modelos de IA geoespacial (ONNX)" \
+            "Copias sin modificar de los modelos que usa Owen, con permiso de sus autores. Créditos y licencias en LICENCIAS.md."
+          publicar dependencias "Bibliotecas de Python (ruedas de Windows)" \
+            "Copias sin modificar de PyPI que Owen instala si no hay conexión con PyPI. Licencias en LICENCIAS.md."
