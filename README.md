@@ -7,7 +7,7 @@ archivos de *Releases*, no dentro del repositorio:
 |---|---|---|
 | `modelos-ia` | Modelos ONNX de IA geoespacial (respaldo) | `releases/download/modelos-ia/<clave>.onnx` |
 | `dependencias` | Bibliotecas de Python para Windows (respaldo de PyPI) | `releases/download/dependencias/<rueda>.whl` |
-| `modelo-v1`, `modelo-v3`… | Modelo de lenguaje de Owen (GGUF) | `releases/download/modelo-v1/copiloto-qgis-1.7b-Q4_K_M.gguf` |
+| `modelo-v5`… | Modelo de lenguaje de Owen (GGUF) | `releases/download/modelo-v5/owen-1.7b-v5-Q4_K_M.gguf` |
 
 ## Lista de modelos (`catalog.json`)
 Owen consulta `catalog.json` de este repositorio para saber qué modelos de lenguaje hay disponibles. Al publicar
